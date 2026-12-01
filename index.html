@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Job Recommender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Smart Job Recommender</h1>
+    <p class="lead">Enter a GitHub username. We read the public repositories, detect skills and suggest matching job roles.</p>
+
+    <form id="form">
+      <input id="username" aria-label="GitHub username" placeholder="GitHub username" autocomplete="off" required>
+      <input id="location" aria-label="Preferred job location" placeholder="Location (optional)">
+      <button id="go">Find jobs</button>
+    </form>
+
+    <p id="status" role="status"></p>
+
+    <section id="results" hidden>
+      <div id="profile"></div>
+      <h2>Your skills</h2>
+      <ul id="skills"></ul>
+      <h2>Recommended roles</h2>
+      <div id="roles"></div>
+      <p class="note">Scores come only from public, non-forked repositories (up to 100, most recently pushed). They are a guide, not a measure of your ability.</p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="matcher.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
